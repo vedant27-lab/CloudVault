@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}CloudVault - Secure Self-Destructing File Sharing{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <!-- Hero Section -->
+    <div class="mb-5" style="animation: slideIn 0.6s ease-out;">
+        <h1 style="font-size: 3.5rem; font-weight: 900; line-height: 1.2; margin-bottom: 1.5rem;">
+            Share Files <span class="text-gradient">Securely.</span><br>
+            They <span style="color: var(--secondary);">Self-Destruct.</span>
+        </h1>
+        <p style="font-size: 1.25rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">
+            Upload any file, get a unique access key. Files auto-delete after download or expiry. 
+            Password protection & intrusion detection included.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'upload' %}" class="btn btn-primary btn-lg px-5">
+                <i class="fas fa-cloud-upload-alt me-2"></i>Upload Now
+            </a>
+            <a href="{% url 'download' %}" class="btn btn-secondary btn-lg px-5">
+                <i class="fas fa-key me-2"></i>Access File
+            </a>
+        </div>
+    </div>
+
+    <!-- Live Stats -->
+    <div class="row g-4 mb-5" style="animation: slideIn 0.8s ease-out;">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon text-gradient"><i class="fas fa-file-alt"></i></div>
+                <div class="stat-value text-gradient">{{ total_files }}</div>
+                <div class="stat-label">Files in Vault</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--accent);"><i class="fas fa-database"></i></div>
+                <div class="stat-value" style="color: var(--accent);">{{ size_display }}</div>
+                <div class="stat-label">Total Stored</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--secondary);"><i class="fas fa-shield-alt"></i></div>
+                <div class="stat-value" style="color: var(--secondary);">256-bit</div>
+                <div class="stat-label">Encryption Grade</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="row g-4 mb-5" style="animation: slideIn 1s ease-out;">
+        <div class="col-md-3 col-6">
+            <div class="stat-card h-100">
+                <i class="fas fa-bomb" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                <h5>Self-Destruct</h5>
+                <p class="small" style="color: var(--text-secondary);">Files auto-delete after download or when time expires</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card h-100">
+                <i class="fas fa-lock" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h5>Password Lock</h5>
+                <p class="small" style="color: var(--text-secondary);">Optional password protection for extra security</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card h-100">
+                <i class="fas fa-user-shield" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h5>Intrusion Detection</h5>
+                <p class="small" style="color: var(--text-secondary);">3 wrong attempts = instant file deletion</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card h-100">
+                <i class="fas fa-clock" style="font-size: 2.5rem; color: var(--warning); margin-bottom: 1rem;"></i>
+                <h5>Custom Expiry</h5>
+                <p class="small" style="color: var(--text-secondary);">Choose from 1 hour to 7 days expiry time</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Mini -->
+    <div class="card" style="animation: slideIn 1.2s ease-out;">
+        <div class="card-body py-4">
+            <h3 class="mb-4 text-gradient">How It Works</h3>
+            <div class="row text-center">
+                <div class="col-md-4 mb-3">
+                    <div style="width:60px;height:60px;border-radius:50%;background:rgba(108,99,255,0.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                        <i class="fas fa-upload" style="font-size:1.5rem;color:var(--primary);"></i>
+                    </div>
+                    <h5>1. Upload</h5>
+                    <p class="small" style="color:var(--text-secondary);">Drag & drop your file and set your security preferences</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div style="width:60px;height:60px;border-radius:50%;background:rgba(0,210,255,0.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                        <i class="fas fa-share-alt" style="font-size:1.5rem;color:var(--accent);"></i>
+                    </div>
+                    <h5>2. Share Key</h5>
+                    <p class="small" style="color:var(--text-secondary);">Get a unique UUID access key to share with your recipient</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div style="width:60px;height:60px;border-radius:50%;background:rgba(255,101,132,0.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                        <i class="fas fa-fire-alt" style="font-size:1.5rem;color:var(--secondary);"></i>
+                    </div>
+                    <h5>3. Auto-Destroy</h5>
+                    <p class="small" style="color:var(--text-secondary);">File self-destructs after download — zero trace left behind</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

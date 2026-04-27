@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - CloudVault{% endblock %}
+
+{% block content %}
+<div style="max-width:900px; margin:0 auto;">
+    <div class="text-center mb-4">
+        <h2 style="font-weight:800;"><i class="fas fa-chart-bar me-2 text-gradient"></i>Vault Dashboard</h2>
+        <p style="color:var(--text-secondary);">Real-time statistics of your secure file vault</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4 col-6">
+            <div class="stat-card">
+                <div class="stat-icon text-gradient"><i class="fas fa-file-alt"></i></div>
+                <div class="stat-value text-gradient">{{ total_files }}</div>
+                <div class="stat-label">Total Files</div>
+            </div>
+        </div>
+        <div class="col-md-4 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="color:var(--success);"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-value" style="color:var(--success);">{{ active_files }}</div>
+                <div class="stat-label">Active Files</div>
+            </div>
+        </div>
+        <div class="col-md-4 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="color:var(--warning);"><i class="fas fa-hourglass-end"></i></div>
+                <div class="stat-value" style="color:var(--warning);">{{ expired_count }}</div>
+                <div class="stat-label">Expired</div>
+            </div>
+        </div>
+        <div class="col-md-4 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="color:var(--accent);"><i class="fas fa-lock"></i></div>
+                <div class="stat-value" style="color:var(--accent);">{{ protected_count }}</div>
+                <div class="stat-label">Password Protected</div>
+            </div>
+        </div>
+        <div class="col-md-4 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="color:var(--secondary);"><i class="fas fa-database"></i></div>
+                <div class="stat-value" style="color:var(--secondary);">{{ total_size }}</div>
+                <div class="stat-label">Total Storage</div>
+            </div>
+        </div>
+        <div class="col-md-4 col-6">
+            <div class="stat-card">
+                <div class="stat-icon" style="color:var(--primary);"><i class="fas fa-download"></i></div>
+                <div class="stat-value" style="color:var(--primary);">{{ total_downloads }}</div>
+                <div class="stat-label">Total Downloads</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card">
+        <div class="card-header"><h2><i class="fas fa-history"></i> Recent Activity</h2></div>
+        <div class="card-body" style="padding:0;">
+            {% if recent_files %}
+            <div class="table-responsive">
+                <table class="table mb-0" style="color:var(--text-primary);">
+                    <thead>
+                        <tr style="border-bottom:1px solid var(--glass-border);">
+                            <th style="padding:1rem 1.5rem;color:var(--text-secondary);font-weight:600;font-size:0.85rem;border:none;">File</th>
+                            <th style="padding:1rem;color:var(--text-secondary);font-weight:600;font-size:0.85rem;border:none;">Size</th>
+                            <th style="padding:1rem;color:var(--text-secondary);font-weight:600;font-size:0.85rem;border:none;">Expires</th>
+                            <th style="padding:1rem;color:var(--text-secondary);font-weight:600;font-size:0.85rem;border:none;">Downloads</th>
+                            <th style="padding:1rem 1.5rem;color:var(--text-secondary);font-weight:600;font-size:0.85rem;border:none;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for f in recent_files %}
+                        <tr style="border-bottom:1px solid var(--glass-border);">
+                            <td style="padding:1rem 1.5rem;border:none;vertical-align:middle;">
+                                <span style="font-weight:500;">{{ f.name }}</span>
+                                {% if f.is_protected %}<i class="fas fa-lock ms-1" style="color:var(--accent);font-size:0.75rem;" title="Password protected"></i>{% endif %}
+                            </td>
+                            <td style="padding:1rem;border:none;color:var(--text-secondary);vertical-align:middle;">{{ f.size }}</td>
+                            <td style="padding:1rem;border:none;color:var(--text-secondary);vertical-align:middle;">{{ f.time_remaining }}</td>
+                            <td style="padding:1rem;border:none;vertical-align:middle;">
+                                <span style="color:var(--primary);">{{ f.downloads }}</span><span style="color:var(--text-secondary);">/{{ f.max_downloads }}</span>
+                            </td>
+                            <td style="padding:1rem 1.5rem;border:none;vertical-align:middle;">
+                                {% if f.time_remaining == "Expired" %}
+                                    <span style="background:rgba(255,82,82,0.15);color:var(--danger);padding:0.25rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Expired</span>
+                                {% else %}
+                                    <span style="background:rgba(0,230,118,0.15);color:var(--success);padding:0.25rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:600;">Active</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center p-5" style="color:var(--text-secondary);">
+                <i class="fas fa-inbox" style="font-size:3rem;margin-bottom:1rem;"></i>
+                <p>No files in the vault yet. <a href="{% url 'upload' %}" style="color:var(--primary);">Upload your first file!</a></p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

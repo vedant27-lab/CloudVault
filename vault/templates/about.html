@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}About - CloudVault{% endblock %}
+
+{% block content %}
+<div style="max-width:800px; margin:0 auto;">
+    <div class="text-center mb-5">
+        <h1 style="font-weight:900;font-size:2.5rem;" class="text-gradient">How CloudVault Works</h1>
+        <p style="color:var(--text-secondary);font-size:1.1rem;">A secure, self-destructing file sharing platform built with privacy-first principles</p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100" style="border-top:3px solid var(--primary);">
+                <div class="card-body text-center">
+                    <div style="width:70px;height:70px;border-radius:50%;background:rgba(108,99,255,0.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                        <i class="fas fa-cloud-upload-alt" style="font-size:1.8rem;color:var(--primary);"></i>
+                    </div>
+                    <h4>1. Upload</h4>
+                    <p class="small" style="color:var(--text-secondary);">Choose your file, set expiry time, download limit, and optional password. Your file is stored securely on the server.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100" style="border-top:3px solid var(--accent);">
+                <div class="card-body text-center">
+                    <div style="width:70px;height:70px;border-radius:50%;background:rgba(0,210,255,0.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                        <i class="fas fa-qrcode" style="font-size:1.8rem;color:var(--accent);"></i>
+                    </div>
+                    <h4>2. Share</h4>
+                    <p class="small" style="color:var(--text-secondary);">Get a unique UUID access key and QR code. Share the key or QR with your intended recipient via any channel.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100" style="border-top:3px solid var(--secondary);">
+                <div class="card-body text-center">
+                    <div style="width:70px;height:70px;border-radius:50%;background:rgba(255,101,132,0.15);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                        <i class="fas fa-fire-alt" style="font-size:1.8rem;color:var(--secondary);"></i>
+                    </div>
+                    <h4>3. Self-Destruct</h4>
+                    <p class="small" style="color:var(--text-secondary);">Once downloaded (or when time expires), the file is permanently deleted from the server. Zero trace left behind.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Features -->
+    <div class="card mb-4">
+        <div class="card-header"><h2><i class="fas fa-shield-alt"></i> Security Features</h2></div>
+        <div class="card-body">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="info-box"><i class="fas fa-fingerprint"></i>
+                        <div class="info-box-text"><strong>UUID Access Keys</strong><br><small>Each file gets a unique cryptographic identifier that cannot be guessed.</small></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-box"><i class="fas fa-lock" style="color:var(--accent);"></i>
+                        <div class="info-box-text"><strong>Password Protection</strong><br><small>Add an extra layer of security with password-locked files.</small></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-box"><i class="fas fa-user-shield" style="color:var(--danger);"></i>
+                        <div class="info-box-text"><strong>Intrusion Detection</strong><br><small>3 wrong access attempts = file is instantly and permanently deleted.</small></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-box"><i class="fas fa-clock" style="color:var(--warning);"></i>
+                        <div class="info-box-text"><strong>Time-Based Expiry</strong><br><small>Choose from 1 hour to 7 days. Files auto-delete when time is up.</small></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-box"><i class="fas fa-download" style="color:var(--success);"></i>
+                        <div class="info-box-text"><strong>Download Limits</strong><br><small>Set 1–10 max downloads. File is destroyed when the limit is hit.</small></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-box"><i class="fas fa-trash-alt" style="color:var(--secondary);"></i>
+                        <div class="info-box-text"><strong>Permanent Deletion</strong><br><small>Files are removed from disk, not just the database — no recovery possible.</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="card mb-5">
+        <div class="card-header" style="background:linear-gradient(135deg, #1a1a2e, #16213e);"><h2><i class="fas fa-code"></i> Built With</h2></div>
+        <div class="card-body">
+            <div class="row text-center g-4">
+                <div class="col-4 col-md-2"><div style="font-size:2rem;color:#0C4B33;"><i class="fab fa-python"></i></div><small style="color:var(--text-secondary);">Python</small></div>
+                <div class="col-4 col-md-2"><div style="font-size:2rem;color:#092E20;"><i class="fas fa-leaf"></i></div><small style="color:var(--text-secondary);">Django</small></div>
+                <div class="col-4 col-md-2"><div style="font-size:2rem;color:#7952B3;"><i class="fab fa-bootstrap"></i></div><small style="color:var(--text-secondary);">Bootstrap</small></div>
+                <div class="col-4 col-md-2"><div style="font-size:2rem;color:#F7DF1E;"><i class="fab fa-js-square"></i></div><small style="color:var(--text-secondary);">JavaScript</small></div>
+                <div class="col-4 col-md-2"><div style="font-size:2rem;color:#003B57;"><i class="fas fa-database"></i></div><small style="color:var(--text-secondary);">SQLite</small></div>
+                <div class="col-4 col-md-2"><div style="font-size:2rem;color:#E34F26;"><i class="fab fa-html5"></i></div><small style="color:var(--text-secondary);">HTML5</small></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mb-5">
+        <a href="{% url 'upload' %}" class="btn btn-primary btn-lg px-5"><i class="fas fa-cloud-upload-alt me-2"></i>Start Sharing Securely</a>
+    </div>
+</div>
+{% endblock %}

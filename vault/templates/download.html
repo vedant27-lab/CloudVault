@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% block title %}Access File - CloudVault{% endblock %}
+
+{% block content %}
+<div style="max-width:650px; margin:0 auto;">
+
+    <!-- ══════ ERROR: EXPIRED ══════ -->
+    {% if error == "expired" %}
+    <div class="card">
+        <div class="card-body text-center p-5">
+            <div style="font-size:3.5rem;color:var(--warning);margin-bottom:1rem;animation:float 3s ease-in-out infinite;"><i class="fas fa-hourglass-end"></i></div>
+            <h2>File Expired</h2>
+            <p style="color:var(--text-secondary);" class="mt-3">This file has passed its expiry time and has been permanently deleted.</p>
+            <div class="alert alert-warning mt-4"><i class="fas fa-info-circle me-2"></i>Files are automatically destroyed after their set expiry time.</div>
+            <a href="{% url 'download' %}" class="btn btn-primary mt-3"><i class="fas fa-arrow-left me-2"></i>Try Another Key</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ══════ ERROR: MAX DOWNLOADS ══════ -->
+    {% if error == "max_downloads" %}
+    <div class="card">
+        <div class="card-body text-center p-5">
+            <div style="font-size:3.5rem;color:var(--danger);margin-bottom:1rem;"><i class="fas fa-ban"></i></div>
+            <h2>Download Limit Reached</h2>
+            <p style="color:var(--text-secondary);" class="mt-3">This file has reached its maximum download count and has been permanently deleted.</p>
+            <a href="{% url 'download' %}" class="btn btn-primary mt-3"><i class="fas fa-arrow-left me-2"></i>Try Another Key</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ══════ ERROR: INVALID ══════ -->
+    {% if error == "invalid" %}
+    <div class="card">
+        <div class="card-body text-center p-5">
+            <div style="font-size:3.5rem;color:var(--danger);margin-bottom:1rem;"><i class="fas fa-times-circle"></i></div>
+            <h2>Invalid Access Key</h2>
+            <p style="color:var(--text-secondary);" class="mt-3">No file matches this key. It may have been deleted or never existed.</p>
+            <div class="alert alert-danger mt-4"><i class="fas fa-exclamation-triangle me-2"></i><strong>Warning:</strong> 3 failed attempts on a valid key will trigger auto-deletion.</div>
+            <a href="{% url 'download' %}" class="btn btn-primary mt-3"><i class="fas fa-arrow-left me-2"></i>Try Again</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ══════ ERROR: INTRUSION ══════ -->
+    {% if error == "deleted_intrusion" %}
+    <div class="card">
+        <div class="card-body text-center p-5">
+            <div style="font-size:3.5rem;color:var(--danger);margin-bottom:1rem;"><i class="fas fa-shield-alt"></i></div>
+            <h2>🚨 Intrusion Detected</h2>
+            <p style="color:var(--text-secondary);" class="mt-3">Too many failed access attempts. The file has been permanently destroyed for security.</p>
+            <div class="alert alert-danger mt-4"><i class="fas fa-lock me-2"></i><strong>Security Protocol:</strong> 3 wrong password attempts = instant file deletion.</div>
+            <a href="{% url 'home' %}" class="btn btn-primary mt-3"><i class="fas fa-home me-2"></i>Return Home</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ══════ ERROR: WRONG PASSWORD ══════ -->
+    {% if error == "wrong_password" %}
+    <div class="card">
+        <div class="card-header"><h2><i class="fas fa-lock"></i> Password Required</h2></div>
+        <div class="card-body">
+            <div class="alert alert-danger"><i class="fas fa-times-circle me-2"></i><strong>Wrong password!</strong> You have <strong>{{ attempts_left }}</strong> attempt{{ attempts_left|pluralize }} remaining before the file is deleted.</div>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="uuid" value="{{ file_uuid }}">
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-key me-1"></i>Enter Password</label>
+                    <input type="password" class="form-control form-control-lg" name="password" placeholder="Enter file password" required autofocus>
+                </div>
+                <div class="d-grid"><button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-unlock me-2"></i>Unlock & Download</button></div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ══════ PASSWORD PROMPT ══════ -->
+    {% if needs_password %}
+    <div class="card">
+        <div class="card-header"><h2><i class="fas fa-lock"></i> Password Protected File</h2></div>
+        <div class="card-body">
+            <div class="security-badge mb-3"><i class="fas fa-shield-alt"></i> This file requires a password to access</div>
+
+            <!-- File Preview -->
+            <div class="row g-3 mb-4">
+                <div class="col-6">
+                    <div class="info-box"><i class="fas fa-file"></i><div class="info-box-text"><strong>File:</strong><br><small>{{ original_name }}</small></div></div>
+                </div>
+                <div class="col-6">
+                    <div class="info-box"><i class="fas fa-weight-hanging"></i><div class="info-box-text"><strong>Size:</strong><br><small>{{ file_size_display }}</small></div></div>
+                </div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="uuid" value="{{ file_uuid }}">
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-key me-1"></i>Enter Password</label>
+                    <input type="password" class="form-control form-control-lg" name="password" placeholder="Enter the password" required autofocus>
+                </div>
+                <div class="d-grid"><button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-unlock me-2"></i>Unlock & Download</button></div>
+            </form>
+
+            <div class="alert alert-warning mt-3"><i class="fas fa-exclamation-triangle me-2"></i><strong>Warning:</strong> 3 wrong passwords will permanently destroy this file.</div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ══════ SUCCESS: DOWNLOAD READY ══════ -->
+    {% if success %}
+    <div class="card">
+        <div class="card-body text-center p-5">
+            <div style="font-size:3.5rem;color:var(--success);margin-bottom:1rem;animation:float 3s ease-in-out infinite;"><i class="fas fa-check-circle"></i></div>
+            <h2>File Ready!</h2>
+            <p style="color:var(--text-secondary);" class="mt-2">Your download will start automatically...</p>
+
+            <div class="row g-3 mt-3 text-start" style="max-width:400px;margin:0 auto;">
+                <div class="col-12"><div class="info-box"><i class="fas fa-file"></i><div class="info-box-text"><strong>{{ original_name }}</strong><br><small>{{ file_size_display }}</small></div></div></div>
+            </div>
+
+            {% if final_download %}
+            <div class="alert alert-warning mt-4"><i class="fas fa-fire-alt me-2"></i><strong>Final Download:</strong> This file will now self-destruct. It cannot be accessed again.</div>
+            {% endif %}
+
+            <p class="small mt-3" style="color:var(--text-secondary);">Didn't start? <a href="{{ file_url }}" class="text-decoration-none" style="color:var(--accent);" download>Click here to download manually</a></p>
+            <a href="{% url 'home' %}" class="btn btn-secondary mt-3"><i class="fas fa-home me-2"></i>Back to Home</a>
+        </div>
+    </div>
+    <script>
+        setTimeout(function() {
+            const a = document.createElement('a');
+            a.href = "{{ file_url }}";
+            a.download = "{{ original_name }}";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }, 1500);
+    </script>
+    {% endif %}
+
+    <!-- ══════ ACCESS FORM (default) ══════ -->
+    {% if not error and not success and not needs_password %}
+    <div class="text-center mb-4">
+        <h3 style="font-weight:700;"><i class="fas fa-lock me-2" style="color:var(--primary);"></i>Secure File Access</h3>
+        <p style="color:var(--text-secondary);">Enter your access key to retrieve your file</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h2><i class="fas fa-key"></i> Enter Access Key</h2></div>
+        <div class="card-body">
+            <form method="post" id="accessForm">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="uuidInput" class="form-label">Access Key (UUID)</label>
+                    <div class="position-relative">
+                        <i class="fas fa-fingerprint" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--primary);font-size:1.2rem;"></i>
+                        <input type="text" class="form-control form-control-lg" id="uuidInput" name="uuid" placeholder="e.g. 550e8400-e29b-41d4-a716-446655440000" required style="padding-left:3rem;">
+                    </div>
+                </div>
+
+                <!-- Live UUID Check -->
+                <div id="uuidPreview" style="display:none;"></div>
+
+                <div class="d-grid"><button type="submit" class="btn btn-primary btn-lg" id="accessBtn"><i class="fas fa-unlock me-2"></i>Access File</button></div>
+
+                <div class="info-box mt-3">
+                    <i class="fas fa-info-circle"></i>
+                    <div class="info-box-text"><strong>Paste the UUID</strong> you received from the file uploader. The file will be served once and then destroyed.</div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Security Info -->
+    <div class="row g-3 mt-4 mb-5">
+        <div class="col-md-6"><div class="stat-card h-100"><i class="fas fa-shield-alt mb-2" style="font-size:1.5rem;color:var(--primary);"></i><h6>Privacy First</h6><p class="small mb-0" style="color:var(--text-secondary);">Files are never stored permanently.</p></div></div>
+        <div class="col-md-6"><div class="stat-card h-100"><i class="fas fa-bomb mb-2" style="font-size:1.5rem;color:var(--secondary);"></i><h6>Self-Destruct</h6><p class="small mb-0" style="color:var(--text-secondary);">Auto-deleted after download or expiry.</p></div></div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const uuidInput = document.getElementById('uuidInput');
+    const preview = document.getElementById('uuidPreview');
+
+    if (uuidInput && preview) {
+        let debounce;
+        uuidInput.addEventListener('input', function() {
+            clearTimeout(debounce);
+            const val = this.value.trim();
+            if (val.length < 30) { preview.style.display = 'none'; return; }
+            debounce = setTimeout(() => {
+                fetch('{% url "api_check_uuid" %}', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value },
+                    body: 'uuid=' + encodeURIComponent(val)
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.exists) {
+                        preview.style.display = 'block';
+                        preview.innerHTML = `<div class="alert alert-success mt-2"><i class="fas fa-check-circle me-2"></i><strong>File found!</strong> ${data.name} (${data.size}) — ${data.downloads_left} download${data.downloads_left !== 1 ? 's' : ''} left${data.needs_password ? ' — <i class="fas fa-lock"></i> Password required' : ''}</div>`;
+                    } else {
+                        preview.style.display = 'block';
+                        preview.innerHTML = `<div class="alert alert-danger mt-2"><i class="fas fa-times-circle me-2"></i>No file found for this key.</div>`;
+                    }
+                }).catch(() => { preview.style.display = 'none'; });
+            }, 500);
+        });
+
+        uuidInput.addEventListener('paste', function() {
+            setTimeout(() => { uuidInput.value = uuidInput.value.trim(); uuidInput.dispatchEvent(new Event('input')); }, 0);
+        });
+    }
+</script>
+{% endblock %}
